@@ -74,6 +74,7 @@ pip install -r requirements.txt
 
 ```env
 BOT_TOKEN=ваш_токен_от_BotFather
+DATABASE_URL=sqlite:///finance_bot.db
 ```
 
 Можно скопировать `.env.example` и заменить значение:
@@ -90,6 +91,28 @@ python bot.py
 ```
 
 При первом запуске автоматически создастся файл базы данных `finance_bot.db`.
+
+## Запуск через Docker
+
+Убедитесь, что файл `.env` создан и в нем есть токен:
+
+```env
+BOT_TOKEN=ваш_токен_от_BotFather
+```
+
+Соберите Docker-образ:
+
+```powershell
+docker build -t finance-bot .
+```
+
+Запустите контейнер:
+
+```powershell
+docker run --rm --env-file .env -e DATABASE_URL=sqlite:////app/data/finance_bot.db -v ${PWD}/data:/app/data finance-bot
+```
+
+Так база будет сохраняться в папке `data` проекта между перезапусками контейнера.
 
 ## Как пользоваться ботом
 
